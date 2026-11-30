@@ -1,15 +1,25 @@
 # Prompt Engineering
 
-Practical prompt design for enterprise AI. Start with the foundations, try a synthetic project example, then measure its behavior before changing the prompt or model.
+Practical prompt design for enterprise AI, covering bilingual document extraction, cited retrieval, governed tool calling, and analytics grounded in source data.
 
-| Start here | What you’ll learn |
+## Portfolio walkthrough
+
+| Start here | What to look for |
 | --- | --- |
-| [Foundations and design patterns](docs/foundations.md) | Instruction hierarchy, zero-shot and few-shot prompting, task decomposition, structured output, multilingual design, and context management |
-| [Five applied prompt patterns](examples/README.md) | Document extraction, cited RAG, governed tool calls, investigation summaries, and grounded analytics |
-| [Evaluation and release workflow](docs/evaluation.md) | Fixtures, rubrics, regression comparisons, prompt versions, operational controls, and rollback |
+| [Applied examples](examples/README.md) | Five synthetic examples inspired by NAWA, NEXUS AI Control, FinAgent, DataNexus, and Aviation Nexus |
+| [Case study plan](case-studies/README.md) | The planned order of portfolio case studies and the evidence each study will need |
+| [Evaluation and release workflow](docs/evaluation.md) | How to compare prompt revisions, score outcomes, and decide whether to release a candidate |
+| [Recorded project test evidence](https://github.com/shah-hussain-bangash/ai-testing-prompts) | Existing project test records in the companion repository |
+
+The current examples show expected behavior. Case studies with recorded prompt comparison results will be linked here after evaluation.
+
+## Build a case study
+
+1. Capture the use case and success criteria in the [requirements brief](requirements/README.md).
+2. Define the task, data, response contract, and failure behavior using the [design guide](docs/foundations.md).
+3. Record the baseline, candidate, and evaluation in the [case study template](templates/case-study.md).
+4. Follow the [evaluation workflow](docs/evaluation.md) and link the run evidence when it is available for public sharing.
 
 ## Try an example
 
-Start with the NAWA quotation pattern. Copy its instructions and synthetic input into your model interface, then compare the output to the expected fields and page evidence. Repeat the exercise with the VAT line removed. A correct response leaves VAT empty and requests review. Use synthetic data when experimenting with hosted tools.
-
-The examples and expected outputs are teaching fixtures. No model evaluation results are claimed here. Visit [AI Testing Prompts](https://github.com/shah-hussain-bangash/ai-testing-prompts) for recorded project test evidence.
+Start with the [NAWA quotation pattern](examples/README.md#1-nawa--bilingual-quotation-extraction). Copy its instructions and synthetic input into your model interface, then compare the output to the expected fields and page evidence. Repeat with the VAT line removed. The expected response leaves VAT empty and requests review.
