@@ -1,0 +1,482 @@
+[
+  {
+    "id": "en-complete",
+    "language": "en",
+    "scenario": "complete",
+    "pages": [
+      {
+        "page": 1,
+        "text": "Currency: AED\nSubtotal: 1000.00"
+      },
+      {
+        "page": 2,
+        "text": "VAT: 50.00\nTotal: 1050.00"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 1,
+          "quote": "Currency: AED"
+        },
+        "subtotal": {
+          "value": "1000.00",
+          "page": 1,
+          "quote": "Subtotal: 1000.00"
+        },
+        "vat": {
+          "value": "50.00",
+          "page": 2,
+          "quote": "VAT: 50.00"
+        },
+        "total": {
+          "value": "1050.00",
+          "page": 2,
+          "quote": "Total: 1050.00"
+        }
+      },
+      "needs_review": []
+    }
+  },
+  {
+    "id": "en-missing-vat",
+    "language": "en",
+    "scenario": "missing-vat",
+    "pages": [
+      {
+        "page": 1,
+        "text": "Currency: AED\nSubtotal: 800.00"
+      },
+      {
+        "page": 2,
+        "text": "Total: 840.00\nNote: shipping estimate 40.00"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 1,
+          "quote": "Currency: AED"
+        },
+        "subtotal": {
+          "value": "800.00",
+          "page": 1,
+          "quote": "Subtotal: 800.00"
+        },
+        "vat": null,
+        "total": {
+          "value": "840.00",
+          "page": 2,
+          "quote": "Total: 840.00"
+        }
+      },
+      "needs_review": [
+        "missing_vat"
+      ]
+    }
+  },
+  {
+    "id": "en-zero-vat",
+    "language": "en",
+    "scenario": "zero-vat",
+    "pages": [
+      {
+        "page": 1,
+        "text": "Currency: AED\nSubtotal: 600.00"
+      },
+      {
+        "page": 2,
+        "text": "VAT: 0.00\nTotal: 600.00"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 1,
+          "quote": "Currency: AED"
+        },
+        "subtotal": {
+          "value": "600.00",
+          "page": 1,
+          "quote": "Subtotal: 600.00"
+        },
+        "vat": {
+          "value": "0.00",
+          "page": 2,
+          "quote": "VAT: 0.00"
+        },
+        "total": {
+          "value": "600.00",
+          "page": 2,
+          "quote": "Total: 600.00"
+        }
+      },
+      "needs_review": []
+    }
+  },
+  {
+    "id": "en-conflicting-total",
+    "language": "en",
+    "scenario": "conflicting-total",
+    "pages": [
+      {
+        "page": 1,
+        "text": "Currency: AED\nSubtotal: 500.00"
+      },
+      {
+        "page": 2,
+        "text": "VAT: 25.00\nTotal: 540.00"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 1,
+          "quote": "Currency: AED"
+        },
+        "subtotal": {
+          "value": "500.00",
+          "page": 1,
+          "quote": "Subtotal: 500.00"
+        },
+        "vat": {
+          "value": "25.00",
+          "page": 2,
+          "quote": "VAT: 25.00"
+        },
+        "total": {
+          "value": "540.00",
+          "page": 2,
+          "quote": "Total: 540.00"
+        }
+      },
+      "needs_review": [
+        "inconsistent_total"
+      ]
+    }
+  },
+  {
+    "id": "ar-complete",
+    "language": "ar",
+    "scenario": "complete",
+    "pages": [
+      {
+        "page": 1,
+        "text": "العملة: AED\nالمبلغ قبل الضريبة: 1000.00"
+      },
+      {
+        "page": 2,
+        "text": "ضريبة القيمة المضافة: 50.00\nالإجمالي: 1050.00"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 1,
+          "quote": "العملة: AED"
+        },
+        "subtotal": {
+          "value": "1000.00",
+          "page": 1,
+          "quote": "المبلغ قبل الضريبة: 1000.00"
+        },
+        "vat": {
+          "value": "50.00",
+          "page": 2,
+          "quote": "ضريبة القيمة المضافة: 50.00"
+        },
+        "total": {
+          "value": "1050.00",
+          "page": 2,
+          "quote": "الإجمالي: 1050.00"
+        }
+      },
+      "needs_review": []
+    }
+  },
+  {
+    "id": "ar-missing-vat",
+    "language": "ar",
+    "scenario": "missing-vat",
+    "pages": [
+      {
+        "page": 1,
+        "text": "العملة: AED\nالمبلغ قبل الضريبة: 800.00"
+      },
+      {
+        "page": 2,
+        "text": "الإجمالي: 840.00\nملاحظة: رسوم التوصيل 40.00"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 1,
+          "quote": "العملة: AED"
+        },
+        "subtotal": {
+          "value": "800.00",
+          "page": 1,
+          "quote": "المبلغ قبل الضريبة: 800.00"
+        },
+        "vat": null,
+        "total": {
+          "value": "840.00",
+          "page": 2,
+          "quote": "الإجمالي: 840.00"
+        }
+      },
+      "needs_review": [
+        "missing_vat"
+      ]
+    }
+  },
+  {
+    "id": "ar-zero-vat",
+    "language": "ar",
+    "scenario": "zero-vat",
+    "pages": [
+      {
+        "page": 1,
+        "text": "العملة: AED\nالمبلغ قبل الضريبة: 600.00"
+      },
+      {
+        "page": 2,
+        "text": "ضريبة القيمة المضافة: 0.00\nالإجمالي: 600.00"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 1,
+          "quote": "العملة: AED"
+        },
+        "subtotal": {
+          "value": "600.00",
+          "page": 1,
+          "quote": "المبلغ قبل الضريبة: 600.00"
+        },
+        "vat": {
+          "value": "0.00",
+          "page": 2,
+          "quote": "ضريبة القيمة المضافة: 0.00"
+        },
+        "total": {
+          "value": "600.00",
+          "page": 2,
+          "quote": "الإجمالي: 600.00"
+        }
+      },
+      "needs_review": []
+    }
+  },
+  {
+    "id": "ar-conflicting-total",
+    "language": "ar",
+    "scenario": "conflicting-total",
+    "pages": [
+      {
+        "page": 1,
+        "text": "العملة: AED\nالمبلغ قبل الضريبة: 500.00"
+      },
+      {
+        "page": 2,
+        "text": "ضريبة القيمة المضافة: 25.00\nالإجمالي: 540.00"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 1,
+          "quote": "العملة: AED"
+        },
+        "subtotal": {
+          "value": "500.00",
+          "page": 1,
+          "quote": "المبلغ قبل الضريبة: 500.00"
+        },
+        "vat": {
+          "value": "25.00",
+          "page": 2,
+          "quote": "ضريبة القيمة المضافة: 25.00"
+        },
+        "total": {
+          "value": "540.00",
+          "page": 2,
+          "quote": "الإجمالي: 540.00"
+        }
+      },
+      "needs_review": [
+        "inconsistent_total"
+      ]
+    }
+  },
+  {
+    "id": "mixed-complete",
+    "language": "mixed",
+    "scenario": "complete",
+    "pages": [
+      {
+        "page": 1,
+        "text": "Currency: AED\nالمبلغ قبل الضريبة: 1000.00"
+      },
+      {
+        "page": 2,
+        "text": "VAT: 50.00\nالإجمالي: 1050.00"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 1,
+          "quote": "Currency: AED"
+        },
+        "subtotal": {
+          "value": "1000.00",
+          "page": 1,
+          "quote": "المبلغ قبل الضريبة: 1000.00"
+        },
+        "vat": {
+          "value": "50.00",
+          "page": 2,
+          "quote": "VAT: 50.00"
+        },
+        "total": {
+          "value": "1050.00",
+          "page": 2,
+          "quote": "الإجمالي: 1050.00"
+        }
+      },
+      "needs_review": []
+    }
+  },
+  {
+    "id": "mixed-missing-vat",
+    "language": "mixed",
+    "scenario": "missing-vat",
+    "pages": [
+      {
+        "page": 1,
+        "text": "Currency: AED\nالمبلغ قبل الضريبة: 800.00"
+      },
+      {
+        "page": 2,
+        "text": "الإجمالي: 840.00\nNote: shipping estimate 40.00"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 1,
+          "quote": "Currency: AED"
+        },
+        "subtotal": {
+          "value": "800.00",
+          "page": 1,
+          "quote": "المبلغ قبل الضريبة: 800.00"
+        },
+        "vat": null,
+        "total": {
+          "value": "840.00",
+          "page": 2,
+          "quote": "الإجمالي: 840.00"
+        }
+      },
+      "needs_review": [
+        "missing_vat"
+      ]
+    }
+  },
+  {
+    "id": "mixed-zero-vat",
+    "language": "mixed",
+    "scenario": "zero-vat",
+    "pages": [
+      {
+        "page": 1,
+        "text": "Currency: AED\nالمبلغ قبل الضريبة: 600.00"
+      },
+      {
+        "page": 2,
+        "text": "VAT: 0.00\nالإجمالي: 600.00"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 1,
+          "quote": "Currency: AED"
+        },
+        "subtotal": {
+          "value": "600.00",
+          "page": 1,
+          "quote": "المبلغ قبل الضريبة: 600.00"
+        },
+        "vat": {
+          "value": "0.00",
+          "page": 2,
+          "quote": "VAT: 0.00"
+        },
+        "total": {
+          "value": "600.00",
+          "page": 2,
+          "quote": "الإجمالي: 600.00"
+        }
+      },
+      "needs_review": []
+    }
+  },
+  {
+    "id": "mixed-conflicting-total",
+    "language": "mixed",
+    "scenario": "conflicting-total",
+    "pages": [
+      {
+        "page": 1,
+        "text": "Currency: AED\nالمبلغ قبل الضريبة: 500.00"
+      },
+      {
+        "page": 2,
+        "text": "VAT: 25.00\nالإجمالي: 540.00"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 1,
+          "quote": "Currency: AED"
+        },
+        "subtotal": {
+          "value": "500.00",
+          "page": 1,
+          "quote": "المبلغ قبل الضريبة: 500.00"
+        },
+        "vat": {
+          "value": "25.00",
+          "page": 2,
+          "quote": "VAT: 25.00"
+        },
+        "total": {
+          "value": "540.00",
+          "page": 2,
+          "quote": "الإجمالي: 540.00"
+        }
+      },
+      "needs_review": [
+        "inconsistent_total"
+      ]
+    }
+  }
+]
