@@ -6,6 +6,7 @@ Practical prompt design for enterprise AI, covering bilingual document extractio
 
 | Start here | What to look for |
 | --- | --- |
+| [Enterprise reference architecture](architecture/README.md) | Follow a bilingual quotation through runtime, human review, evaluation, and release |
 | [Applied examples](examples/README.md) | Five synthetic examples inspired by NAWA, NEXUS AI Control, FinAgent, DataNexus, and Aviation Nexus |
 | [Case study plan](case-studies/README.md) | The planned order of portfolio case studies and the evidence each study will need |
 | [Evaluation and release workflow](docs/evaluation.md) | How to compare prompt revisions, score outcomes, and decide whether to release a candidate |
