@@ -71,3 +71,17 @@ flowchart TD
 Version the instructions, examples, input contract, output schema, and tool policy. Compare changes using identical held-out fixtures and matched model settings. Record runtime settings, sample counts, and unresolved failures. Use named evaluation groups for English, Arabic, mixed-language, missing fields, conflicting totals, and access controls. Require review and a release decision before changing the approved version.
 
 Use the [delivery and interview evidence plan](delivery-and-evidence.md) for metrics, operational checks, and presentation. The [evaluation guide](../docs/evaluation.md) provides the general methodology. The [requirements brief](../requirements/README.md) is the place to approve project-specific thresholds and access rules.
+
+## 4. Staging deployment and operational ownership
+
+Use a staging environment with synthetic data, a dedicated identity configuration, and separate secrets and storage. Start with one API service and one background worker. Scale workers from queue depth after measuring processing time and provider limits. Keep the application and prompt release independently versioned. These are suggested components and deployment boundaries.
+
+| Component | Deployment and operating responsibility |
+| --- | --- |
+| Web app and API | Serve the analyst and reviewer workspace. Enforce identity and business permissions at the API. Own intake, job status, and review endpoints. |
+| Worker and durable queue | Process OCR and inference asynchronously. Bound concurrent model calls. Route repeatedly failing jobs to a failed state for inspection. |
+| Source and application stores | Keep source versions in private object storage. Store job state, draft versions, release references and audit events in a relational database. Exercise backups and restores with synthetic records. |
+| Model gateway and prompt registry | Hold model access server-side and load approved release manifests. Track requests and budgets. Resolve the prior approved manifest during rollback. |
+| Monitoring | Track stuck jobs, OCR failures, missing citations, unexpected review rates, inference latency and model usage. Assign an operator and an escalation path for each alert. |
+
+The project owner approves scope and thresholds. The AI engineer updates the prompt and runs the evaluation. A reviewer approves the candidate, and the release owner records the rollout and rollback decision. During an incident, pause new deployments, identify affected release IDs, restore the previous approved release for new jobs, and review any affected drafts before reopening approval.
