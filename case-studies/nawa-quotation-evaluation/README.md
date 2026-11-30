@@ -2,7 +2,19 @@
 
 Compare [baseline v1](baseline.md) and [candidate v2](candidate.md) on 12 synthetic Arabic, English, and mixed-language quotations. The candidate explicitly distinguishes omitted VAT, printed zero VAT, and inconsistent totals. The package evaluates prompt behavior on transcribed text. OCR, document upload, and approval workflows are outside this run.
 
-## Run the comparison
+## Run both versions with the OpenAI API
+
+With a locally configured `OPENAI_API_KEY`, choose a supported model snapshot and run:
+
+```sh
+python3 run_comparison.py --model YOUR_MODEL_SNAPSHOT --output comparison.json
+```
+
+The runner makes 24 API requests using the same settings and alternates which prompt goes first. Each request contains the prompt version and only the fixture’s page text. A complete report includes raw provider responses, parsed predictions, per-language scores, resolved model, UTC timestamps, and SHA-256 hashes of the inputs and scoring tools. Keep the report local until you review it for public sharing. The runner stops on request errors instead of recording a partial comparison as a complete run.
+
+[OpenAI Responses API reference](https://developers.openai.com/api/reference/resources/responses/methods/create)
+
+## Run the comparison manually
 
 1. Use the same model, settings, and fixture revision for both versions. Start a new conversation per fixture. Send the prompt as instructions and pass only that fixture’s `pages` array as input. Keep the labels under `expected` out of the model input.
 2. Save the responses for each version as a JSON object keyed by fixture ID. The response for each ID contains `fields` and `needs_review`. Save invalid responses as null so the scorer counts them as failures. Record the date, model identifier, settings, and source revision with the run.
