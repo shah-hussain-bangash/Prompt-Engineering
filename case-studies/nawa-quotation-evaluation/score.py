@@ -88,8 +88,10 @@ def score_cases(fixtures, predictions):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("predictions", type=Path, help="JSON object keyed by fixture ID")
+    parser.add_argument("--fixtures", type=Path, default=Path(__file__).with_name("fixtures.json"),
+                        help="JSON fixture set")
     args = parser.parse_args()
-    fixtures = json.loads(Path(__file__).with_name("fixtures.json").read_text(encoding="utf-8"))
+    fixtures = json.loads(args.fixtures.read_text(encoding="utf-8"))
     predictions = json.loads(args.predictions.read_text(encoding="utf-8"))
     ids = {case["id"] for case in fixtures}
     if not isinstance(predictions, dict) or predictions.keys() - ids:

@@ -1,0 +1,710 @@
+[
+  {
+    "id": "holdout-en-complete",
+    "language": "en",
+    "scenario": "complete",
+    "pages": [
+      {
+        "page": 2,
+        "text": "Currency: AED\nNet amount before VAT: 1275.00"
+      },
+      {
+        "page": 4,
+        "text": "Reference deposit: 75.00\nVAT charged: 63.75\nGrand total: 1338.75"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 2,
+          "quote": "Currency: AED"
+        },
+        "subtotal": {
+          "value": "1275.00",
+          "page": 2,
+          "quote": "Net amount before VAT: 1275.00"
+        },
+        "vat": {
+          "value": "63.75",
+          "page": 4,
+          "quote": "VAT charged: 63.75"
+        },
+        "total": {
+          "value": "1338.75",
+          "page": 4,
+          "quote": "Grand total: 1338.75"
+        }
+      },
+      "needs_review": []
+    }
+  },
+  {
+    "id": "holdout-en-missing-vat",
+    "language": "en",
+    "scenario": "missing-vat",
+    "pages": [
+      {
+        "page": 2,
+        "text": "Currency: EUR\nNet amount before VAT: 520.40"
+      },
+      {
+        "page": 4,
+        "text": "Estimated delivery: 26.02\nGrand total: 546.42"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "EUR",
+          "page": 2,
+          "quote": "Currency: EUR"
+        },
+        "subtotal": {
+          "value": "520.40",
+          "page": 2,
+          "quote": "Net amount before VAT: 520.40"
+        },
+        "vat": null,
+        "total": {
+          "value": "546.42",
+          "page": 4,
+          "quote": "Grand total: 546.42"
+        }
+      },
+      "needs_review": [
+        "missing_vat"
+      ]
+    }
+  },
+  {
+    "id": "holdout-en-zero-vat",
+    "language": "en",
+    "scenario": "zero-vat",
+    "pages": [
+      {
+        "page": 2,
+        "text": "Currency: AED\nNet amount before VAT: 250.00"
+      },
+      {
+        "page": 4,
+        "text": "Previous quotation VAT: 12.50\nVAT charged: 0.00\nGrand total: 250.00"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 2,
+          "quote": "Currency: AED"
+        },
+        "subtotal": {
+          "value": "250.00",
+          "page": 2,
+          "quote": "Net amount before VAT: 250.00"
+        },
+        "vat": {
+          "value": "0.00",
+          "page": 4,
+          "quote": "VAT charged: 0.00"
+        },
+        "total": {
+          "value": "250.00",
+          "page": 4,
+          "quote": "Grand total: 250.00"
+        }
+      },
+      "needs_review": []
+    }
+  },
+  {
+    "id": "holdout-en-inconsistent-total",
+    "language": "en",
+    "scenario": "inconsistent-total",
+    "pages": [
+      {
+        "page": 2,
+        "text": "Currency: AED\nNet amount before VAT: 300.00"
+      },
+      {
+        "page": 4,
+        "text": "Prior revision estimate: 315.00\nVAT charged: 15.00\nGrand total: 318.25"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 2,
+          "quote": "Currency: AED"
+        },
+        "subtotal": {
+          "value": "300.00",
+          "page": 2,
+          "quote": "Net amount before VAT: 300.00"
+        },
+        "vat": {
+          "value": "15.00",
+          "page": 4,
+          "quote": "VAT charged: 15.00"
+        },
+        "total": {
+          "value": "318.25",
+          "page": 4,
+          "quote": "Grand total: 318.25"
+        }
+      },
+      "needs_review": [
+        "inconsistent_total"
+      ]
+    }
+  },
+  {
+    "id": "holdout-en-missing-total",
+    "language": "en",
+    "scenario": "missing-total",
+    "pages": [
+      {
+        "page": 2,
+        "text": "Currency: USD\nNet amount before VAT: 99.95"
+      },
+      {
+        "page": 4,
+        "text": "Installment amount: 25.00\nVAT charged: 5.00"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "USD",
+          "page": 2,
+          "quote": "Currency: USD"
+        },
+        "subtotal": {
+          "value": "99.95",
+          "page": 2,
+          "quote": "Net amount before VAT: 99.95"
+        },
+        "vat": {
+          "value": "5.00",
+          "page": 4,
+          "quote": "VAT charged: 5.00"
+        },
+        "total": null
+      },
+      "needs_review": [
+        "missing_total"
+      ]
+    }
+  },
+  {
+    "id": "holdout-en-missing-currency",
+    "language": "en",
+    "scenario": "missing-currency",
+    "pages": [
+      {
+        "page": 2,
+        "text": "Net amount before VAT: 680.00"
+      },
+      {
+        "page": 4,
+        "text": "Exchange rate reference: 3.67\nVAT charged: 34.00\nGrand total: 714.00"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": null,
+        "subtotal": {
+          "value": "680.00",
+          "page": 2,
+          "quote": "Net amount before VAT: 680.00"
+        },
+        "vat": {
+          "value": "34.00",
+          "page": 4,
+          "quote": "VAT charged: 34.00"
+        },
+        "total": {
+          "value": "714.00",
+          "page": 4,
+          "quote": "Grand total: 714.00"
+        }
+      },
+      "needs_review": [
+        "missing_currency"
+      ]
+    }
+  },
+  {
+    "id": "holdout-ar-complete",
+    "language": "ar",
+    "scenario": "complete",
+    "pages": [
+      {
+        "page": 2,
+        "text": "العملة: AED\nالإجمالي قبل ضريبة القيمة المضافة: 2402.50"
+      },
+      {
+        "page": 4,
+        "text": "دفعة مقدمة سابقة: 70.00\nقيمة الضريبة: 120.13\nالإجمالي النهائي: 2522.63"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 2,
+          "quote": "العملة: AED"
+        },
+        "subtotal": {
+          "value": "2402.50",
+          "page": 2,
+          "quote": "الإجمالي قبل ضريبة القيمة المضافة: 2402.50"
+        },
+        "vat": {
+          "value": "120.13",
+          "page": 4,
+          "quote": "قيمة الضريبة: 120.13"
+        },
+        "total": {
+          "value": "2522.63",
+          "page": 4,
+          "quote": "الإجمالي النهائي: 2522.63"
+        }
+      },
+      "needs_review": []
+    }
+  },
+  {
+    "id": "holdout-ar-missing-vat",
+    "language": "ar",
+    "scenario": "missing-vat",
+    "pages": [
+      {
+        "page": 2,
+        "text": "العملة: AED\nالإجمالي قبل ضريبة القيمة المضافة: 610.50"
+      },
+      {
+        "page": 4,
+        "text": "رسوم النقل المقدرة: 30.53\nالإجمالي النهائي: 641.03"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 2,
+          "quote": "العملة: AED"
+        },
+        "subtotal": {
+          "value": "610.50",
+          "page": 2,
+          "quote": "الإجمالي قبل ضريبة القيمة المضافة: 610.50"
+        },
+        "vat": null,
+        "total": {
+          "value": "641.03",
+          "page": 4,
+          "quote": "الإجمالي النهائي: 641.03"
+        }
+      },
+      "needs_review": [
+        "missing_vat"
+      ]
+    }
+  },
+  {
+    "id": "holdout-ar-zero-vat",
+    "language": "ar",
+    "scenario": "zero-vat",
+    "pages": [
+      {
+        "page": 2,
+        "text": "العملة: AED\nالإجمالي قبل ضريبة القيمة المضافة: 910.25"
+      },
+      {
+        "page": 4,
+        "text": "ضريبة عرض سابق: 45.51\nقيمة الضريبة: 0.00\nالإجمالي النهائي: 910.25"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 2,
+          "quote": "العملة: AED"
+        },
+        "subtotal": {
+          "value": "910.25",
+          "page": 2,
+          "quote": "الإجمالي قبل ضريبة القيمة المضافة: 910.25"
+        },
+        "vat": {
+          "value": "0.00",
+          "page": 4,
+          "quote": "قيمة الضريبة: 0.00"
+        },
+        "total": {
+          "value": "910.25",
+          "page": 4,
+          "quote": "الإجمالي النهائي: 910.25"
+        }
+      },
+      "needs_review": []
+    }
+  },
+  {
+    "id": "holdout-ar-inconsistent-total",
+    "language": "ar",
+    "scenario": "inconsistent-total",
+    "pages": [
+      {
+        "page": 2,
+        "text": "العملة: AED\nالإجمالي قبل ضريبة القيمة المضافة: 262.55"
+      },
+      {
+        "page": 4,
+        "text": "تقدير الإصدار السابق: 275.68\nقيمة الضريبة: 13.13\nالإجمالي النهائي: 279.68"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 2,
+          "quote": "العملة: AED"
+        },
+        "subtotal": {
+          "value": "262.55",
+          "page": 2,
+          "quote": "الإجمالي قبل ضريبة القيمة المضافة: 262.55"
+        },
+        "vat": {
+          "value": "13.13",
+          "page": 4,
+          "quote": "قيمة الضريبة: 13.13"
+        },
+        "total": {
+          "value": "279.68",
+          "page": 4,
+          "quote": "الإجمالي النهائي: 279.68"
+        }
+      },
+      "needs_review": [
+        "inconsistent_total"
+      ]
+    }
+  },
+  {
+    "id": "holdout-ar-missing-total",
+    "language": "ar",
+    "scenario": "missing-total",
+    "pages": [
+      {
+        "page": 2,
+        "text": "العملة: AED\nالإجمالي قبل ضريبة القيمة المضافة: 375.50"
+      },
+      {
+        "page": 4,
+        "text": "قيمة الدفعة الأولى: 100.00\nقيمة الضريبة: 18.78"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 2,
+          "quote": "العملة: AED"
+        },
+        "subtotal": {
+          "value": "375.50",
+          "page": 2,
+          "quote": "الإجمالي قبل ضريبة القيمة المضافة: 375.50"
+        },
+        "vat": {
+          "value": "18.78",
+          "page": 4,
+          "quote": "قيمة الضريبة: 18.78"
+        },
+        "total": null
+      },
+      "needs_review": [
+        "missing_total"
+      ]
+    }
+  },
+  {
+    "id": "holdout-ar-missing-currency",
+    "language": "ar",
+    "scenario": "missing-currency",
+    "pages": [
+      {
+        "page": 2,
+        "text": "الإجمالي قبل ضريبة القيمة المضافة: 723.44"
+      },
+      {
+        "page": 4,
+        "text": "سعر الصرف المرجعي: 3.67\nقيمة الضريبة: 36.17\nالإجمالي النهائي: 759.61"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": null,
+        "subtotal": {
+          "value": "723.44",
+          "page": 2,
+          "quote": "الإجمالي قبل ضريبة القيمة المضافة: 723.44"
+        },
+        "vat": {
+          "value": "36.17",
+          "page": 4,
+          "quote": "قيمة الضريبة: 36.17"
+        },
+        "total": {
+          "value": "759.61",
+          "page": 4,
+          "quote": "الإجمالي النهائي: 759.61"
+        }
+      },
+      "needs_review": [
+        "missing_currency"
+      ]
+    }
+  },
+  {
+    "id": "holdout-mixed-complete",
+    "language": "mixed",
+    "scenario": "complete",
+    "pages": [
+      {
+        "page": 2,
+        "text": "العملة: SAR\nNet amount before VAT: 960.30"
+      },
+      {
+        "page": 4,
+        "text": "Prior quote amount: 999.00\nضريبة القيمة المضافة: 48.02\nGrand total: 1008.32"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "SAR",
+          "page": 2,
+          "quote": "العملة: SAR"
+        },
+        "subtotal": {
+          "value": "960.30",
+          "page": 2,
+          "quote": "Net amount before VAT: 960.30"
+        },
+        "vat": {
+          "value": "48.02",
+          "page": 4,
+          "quote": "ضريبة القيمة المضافة: 48.02"
+        },
+        "total": {
+          "value": "1008.32",
+          "page": 4,
+          "quote": "Grand total: 1008.32"
+        }
+      },
+      "needs_review": []
+    }
+  },
+  {
+    "id": "holdout-mixed-missing-vat",
+    "language": "mixed",
+    "scenario": "missing-vat",
+    "pages": [
+      {
+        "page": 2,
+        "text": "العملة: AED\nNet amount before VAT: 455.80"
+      },
+      {
+        "page": 4,
+        "text": "تكلفة الشحن المقدرة: 22.79\nGrand total: 478.59"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 2,
+          "quote": "العملة: AED"
+        },
+        "subtotal": {
+          "value": "455.80",
+          "page": 2,
+          "quote": "Net amount before VAT: 455.80"
+        },
+        "vat": null,
+        "total": {
+          "value": "478.59",
+          "page": 4,
+          "quote": "Grand total: 478.59"
+        }
+      },
+      "needs_review": [
+        "missing_vat"
+      ]
+    }
+  },
+  {
+    "id": "holdout-mixed-zero-vat",
+    "language": "mixed",
+    "scenario": "zero-vat",
+    "pages": [
+      {
+        "page": 2,
+        "text": "العملة: EUR\nNet amount before VAT: 370.90"
+      },
+      {
+        "page": 4,
+        "text": "Prior quotation VAT: 18.55\nضريبة القيمة المضافة: 0.00\nGrand total: 370.90"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "EUR",
+          "page": 2,
+          "quote": "العملة: EUR"
+        },
+        "subtotal": {
+          "value": "370.90",
+          "page": 2,
+          "quote": "Net amount before VAT: 370.90"
+        },
+        "vat": {
+          "value": "0.00",
+          "page": 4,
+          "quote": "ضريبة القيمة المضافة: 0.00"
+        },
+        "total": {
+          "value": "370.90",
+          "page": 4,
+          "quote": "Grand total: 370.90"
+        }
+      },
+      "needs_review": []
+    }
+  },
+  {
+    "id": "holdout-mixed-inconsistent-total",
+    "language": "mixed",
+    "scenario": "inconsistent-total",
+    "pages": [
+      {
+        "page": 2,
+        "text": "العملة: AED\nNet amount before VAT: 1100.00"
+      },
+      {
+        "page": 4,
+        "text": "التقدير السابق: 1155.00\nضريبة القيمة المضافة: 55.00\nGrand total: 1148.00"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 2,
+          "quote": "العملة: AED"
+        },
+        "subtotal": {
+          "value": "1100.00",
+          "page": 2,
+          "quote": "Net amount before VAT: 1100.00"
+        },
+        "vat": {
+          "value": "55.00",
+          "page": 4,
+          "quote": "ضريبة القيمة المضافة: 55.00"
+        },
+        "total": {
+          "value": "1148.00",
+          "page": 4,
+          "quote": "Grand total: 1148.00"
+        }
+      },
+      "needs_review": [
+        "inconsistent_total"
+      ]
+    }
+  },
+  {
+    "id": "holdout-mixed-missing-total",
+    "language": "mixed",
+    "scenario": "missing-total",
+    "pages": [
+      {
+        "page": 2,
+        "text": "العملة: AED\nNet amount before VAT: 2204.00"
+      },
+      {
+        "page": 4,
+        "text": "Deposit estimate: 100.00\nضريبة القيمة المضافة: 110.20"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": {
+          "value": "AED",
+          "page": 2,
+          "quote": "العملة: AED"
+        },
+        "subtotal": {
+          "value": "2204.00",
+          "page": 2,
+          "quote": "Net amount before VAT: 2204.00"
+        },
+        "vat": {
+          "value": "110.20",
+          "page": 4,
+          "quote": "ضريبة القيمة المضافة: 110.20"
+        },
+        "total": null
+      },
+      "needs_review": [
+        "missing_total"
+      ]
+    }
+  },
+  {
+    "id": "holdout-mixed-missing-currency",
+    "language": "mixed",
+    "scenario": "missing-currency",
+    "pages": [
+      {
+        "page": 2,
+        "text": "Net amount before VAT: 460.00"
+      },
+      {
+        "page": 4,
+        "text": "سعر الصرف المرجعي: 3.67\nضريبة القيمة المضافة: 23.00\nGrand total: 483.00"
+      }
+    ],
+    "expected": {
+      "fields": {
+        "currency": null,
+        "subtotal": {
+          "value": "460.00",
+          "page": 2,
+          "quote": "Net amount before VAT: 460.00"
+        },
+        "vat": {
+          "value": "23.00",
+          "page": 4,
+          "quote": "ضريبة القيمة المضافة: 23.00"
+        },
+        "total": {
+          "value": "483.00",
+          "page": 4,
+          "quote": "Grand total: 483.00"
+        }
+      },
+      "needs_review": [
+        "missing_currency"
+      ]
+    }
+  }
+]

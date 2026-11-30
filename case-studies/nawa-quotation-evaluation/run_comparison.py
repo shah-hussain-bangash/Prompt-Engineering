@@ -92,6 +92,7 @@ def evaluate(fixtures, prompts, model, max_output_tokens, api_key):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, help="Use a supported pinned model identifier")
+    parser.add_argument("--fixtures", type=Path, default=ROOT / "fixtures.json", help="JSON fixture set")
     parser.add_argument("--output", required=True, type=Path, help="New JSON report path")
     parser.add_argument("--max-output-tokens", type=int, default=2048)
     args = parser.parse_args()
@@ -103,9 +104,10 @@ def main():
     if not api_key:
         parser.error("set OPENAI_API_KEY in your environment")
 
-    filenames = ("fixtures.json", "baseline.md", "candidate.md", "score.py", "run_comparison.py")
+    filenames = ("baseline.md", "candidate.md", "score.py", "run_comparison.py")
     source = {name: (ROOT / name).read_bytes() for name in filenames}
-    fixtures = json.loads(source["fixtures.json"])
+    source["fixtures"] = args.fixtures.read_bytes()
+    fixtures = json.loads(source["fixtures"])
     prompts = {name: source[f"{name}.md"].decode("utf-8") for name in ("baseline", "candidate")}
     started = datetime.now(timezone.utc)
     try:
@@ -120,6 +122,7 @@ def main():
         "requested_model": args.model,
         "max_output_tokens": args.max_output_tokens,
         "store": False,
+        "fixture_file": args.fixtures.name,
         "fixture_count": len(fixtures),
         "requests": len(fixtures) * len(prompts),
         "sha256": {name: sha256(body).hexdigest() for name, body in source.items()},

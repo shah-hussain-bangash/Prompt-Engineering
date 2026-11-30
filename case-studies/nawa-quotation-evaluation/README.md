@@ -10,7 +10,7 @@ With a locally configured `OPENAI_API_KEY`, choose a supported model snapshot an
 python3 run_comparison.py --model YOUR_MODEL_SNAPSHOT --output comparison.json
 ```
 
-The runner makes 24 API requests using the same settings and alternates which prompt goes first. Each request contains the prompt version and only the fixture’s page text. A complete report includes raw provider responses, parsed predictions, per-language scores, resolved model, UTC timestamps, and SHA-256 hashes of the inputs and scoring tools. Keep the report local until you review it for public sharing. The runner stops on request errors instead of recording a partial comparison as a complete run.
+With the practice set, the runner makes 24 API requests using the same settings and alternates which prompt goes first. Each request contains the prompt version and only the fixture’s page text. A complete report includes raw provider responses, parsed predictions, per-language scores, resolved model, UTC timestamps, and SHA-256 hashes of the inputs and scoring tools. Keep the report local until you review it for public sharing. The runner stops on request errors instead of recording a partial comparison as a complete run.
 
 [OpenAI Responses API reference](https://developers.openai.com/api/reference/resources/responses/methods/create)
 
@@ -27,4 +27,13 @@ python3 score.py candidate-outputs.json > candidate-report.json
 
 Each metric prints `[correct, expected]`, overall and by language. Citation credit requires an exact value and printed evidence line from the labeled page. Values are strict strings, so formatting differences count as failures. Missing responses count as failures. Review flags are scored separately. The three missing-VAT cases test whether the model leaves VAT empty and requests review.
 
-The [fixtures](fixtures.json) are public and suitable for a practice comparison. For a release decision, freeze a separate held-out set before prompt changes and agree on the thresholds in the requirements brief. The fixture labels are expected answers. Model results are pending.
+## Evaluate the frozen prompts on separate cases
+
+The original [12 practice fixtures](fixtures.json) remain the default. The [18-case synthetic holdout](fixtures-holdout.json) adds alternate labels, distractor amounts, and missing-currency and missing-total cases. It was authored after both prompts were frozen at [evaluation revision `63e02f1`](https://github.com/shah-hussain-bangash/Prompt-Engineering/tree/63e02f11aad9e17058f0df68868ad2b6bdafd54f/case-studies/nawa-quotation-evaluation). Do not tune the prompts against these cases and then represent the same set as held out.
+
+```sh
+python3 run_comparison.py --model YOUR_MODEL_SNAPSHOT --fixtures fixtures-holdout.json --output holdout-comparison.json
+python3 score.py saved-holdout-predictions.json --fixtures fixtures-holdout.json
+```
+
+The automated comparison makes 36 requests for this set. Keep the labels under `expected` out of model input. The holdout is an inspectable engineering benchmark with public labels and synthetic data. Agreement on release thresholds and a reviewed non-public set require separate work. Scorer checks use labeled responses. Live model results are pending.
