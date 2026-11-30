@@ -1,7 +1,9 @@
-"""Run both NAWA prompts against the OpenAI Responses API and score the outputs."""
+"""Run both NAWA prompts with OpenAI or local Ollama and score the outputs."""
 import argparse
 from datetime import datetime, timezone
+from functools import partial
 from hashlib import sha256
+from http.client import HTTPConnection, HTTPException
 import json
 import os
 from pathlib import Path
@@ -13,6 +15,9 @@ from score import score_cases
 
 
 ENDPOINT = "https://api.openai.com/v1/responses"
+OLLAMA_PORT = 11434
+OLLAMA_ENDPOINT = f"http://127.0.0.1:{OLLAMA_PORT}/api/chat"
+OLLAMA_OPTIONS = {"temperature": 0, "seed": 42}
 ROOT = Path(__file__).resolve().parent
 
 
@@ -33,6 +38,48 @@ def run_request(api_key, model, max_output_tokens, instructions, pages):
         return json.load(response)
 
 
+def ollama_request(path, payload=None):
+    # Use a direct loopback connection regardless of proxy configuration.
+    conn = HTTPConnection("127.0.0.1", OLLAMA_PORT, timeout=180)
+    try:
+        if payload is None:
+            conn.request("GET", path)
+        else:
+            conn.request("POST", path, json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+                         {"Content-Type": "application/json"})
+        with conn.getresponse() as response:
+            if response.status != 200:
+                raise ValueError(f"Ollama {path} returned HTTP {response.status}")
+            return json.load(response)
+    finally:
+        conn.close()
+
+
+def ollama_digest(model):
+    for entry in ollama_request("/api/tags").get("models", []):
+        if entry.get("name") == model and entry.get("digest") and entry.get("details", {}).get("format") == "gguf":
+            return entry["digest"]
+    raise ValueError(f"No locally installed GGUF model matches {model!r}; pass the exact installed tag")
+
+
+def run_ollama(model, max_output_tokens, instructions, pages):
+    return ollama_request("/api/chat", {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": instructions},
+            {"role": "user", "content": json.dumps(pages, ensure_ascii=False)},
+        ],
+        "stream": False,
+        "options": {**OLLAMA_OPTIONS, "num_predict": max_output_tokens},
+    })
+
+
+def extract_ollama(response):
+    if response.get("done") is not True or response.get("done_reason") != "stop":
+        return None
+    return parse_prediction(response.get("message", {}).get("content"))
+
+
 def extract_prediction(response):
     if response.get("status") != "completed":
         return None
@@ -43,13 +90,19 @@ def extract_prediction(response):
         for content in item.get("content", [])
         if content.get("type") == "output_text"
     )
+    return parse_prediction(text)
+
+
+def parse_prediction(text):
+    if not isinstance(text, str):
+        return None
     try:
         return json.loads(text)
     except json.JSONDecodeError:
         return None
 
 
-def evaluate(fixtures, prompts, model, max_output_tokens, api_key):
+def evaluate(fixtures, prompts, model, max_output_tokens, request, extract):
     predictions = {name: {} for name in prompts}
     responses = {name: {} for name in prompts}
     for index, case in enumerate(fixtures):
@@ -58,10 +111,10 @@ def evaluate(fixtures, prompts, model, max_output_tokens, api_key):
         if index % 2:
             order.reverse()
         for name in order:
-            response = run_request(api_key, model, max_output_tokens, prompts[name], case["pages"])
+            response = request(model, max_output_tokens, prompts[name], case["pages"])
             case_id = case["id"]
             responses[name][case_id] = response
-            predictions[name][case_id] = extract_prediction(response)
+            predictions[name][case_id] = extract(response)
 
     resolved_models = {
         response.get("model") for run in responses.values() for response in run.values()
@@ -91,6 +144,7 @@ def evaluate(fixtures, prompts, model, max_output_tokens, api_key):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--provider", choices=("openai", "ollama"), default="openai")
     parser.add_argument("--model", required=True, help="Use a supported pinned model identifier")
     parser.add_argument("--fixtures", type=Path, default=ROOT / "fixtures.json", help="JSON fixture set")
     parser.add_argument("--output", required=True, type=Path, help="New JSON report path")
@@ -100,9 +154,10 @@ def main():
         parser.error("--max-output-tokens must be at least 16")
     if args.output.exists() or not args.output.parent.is_dir():
         parser.error("--output must be a new file in an existing folder")
-    api_key = os.environ.get("OPENAI_API_KEY")
-    if not api_key:
-        parser.error("set OPENAI_API_KEY in your environment")
+    if args.provider == "openai":
+        api_key = os.environ.get("OPENAI_API_KEY")
+        if not api_key:
+            parser.error("set OPENAI_API_KEY in your environment")
 
     filenames = ("baseline.md", "candidate.md", "score.py", "run_comparison.py")
     source = {name: (ROOT / name).read_bytes() for name in filenames}
@@ -111,17 +166,29 @@ def main():
     prompts = {name: source[f"{name}.md"].decode("utf-8") for name in ("baseline", "candidate")}
     started = datetime.now(timezone.utc)
     try:
-        report = evaluate(fixtures, prompts, args.model, args.max_output_tokens, api_key)
-    except (URLError, TimeoutError, ValueError) as exc:
+        if args.provider == "ollama":
+            digest = ollama_digest(args.model)
+            report = evaluate(fixtures, prompts, args.model, args.max_output_tokens, run_ollama, extract_ollama)
+            if report["resolved_model"] != args.model or ollama_digest(args.model) != digest:
+                raise ValueError("The Ollama model changed during the comparison")
+            provider_settings = {
+                "endpoint": OLLAMA_ENDPOINT, "model_digest": digest, "stream": False,
+                "sampling_options": {**OLLAMA_OPTIONS, "num_predict": args.max_output_tokens},
+            }
+        else:
+            report = evaluate(fixtures, prompts, args.model, args.max_output_tokens,
+                              partial(run_request, api_key), extract_prediction)
+            provider_settings = {"endpoint": ENDPOINT, "store": False}
+    except (URLError, OSError, HTTPException, ValueError) as exc:
         print(f"Evaluation stopped before a complete report was written: {exc}", file=sys.stderr)
         return 1
     report["run"] = {
         "started_at_utc": started.isoformat(),
         "finished_at_utc": datetime.now(timezone.utc).isoformat(),
-        "endpoint": ENDPOINT,
+        "provider": args.provider,
         "requested_model": args.model,
         "max_output_tokens": args.max_output_tokens,
-        "store": False,
+        **provider_settings,
         "fixture_file": args.fixtures.name,
         "fixture_count": len(fixtures),
         "requests": len(fixtures) * len(prompts),

@@ -14,6 +14,16 @@ With the practice set, the runner makes 24 API requests using the same settings 
 
 [OpenAI Responses API reference](https://developers.openai.com/api/reference/resources/responses/methods/create)
 
+## Run both versions on a computer with Ollama
+
+Start Ollama on its default loopback port and use an already installed local GGUF model tag from `ollama list`. For example, from this folder on Windows or macOS:
+
+```sh
+python run_comparison.py --provider ollama --model qwen2.5:0.5b --fixtures fixtures-holdout.json --output ollama-holdout.json
+```
+
+Both prompt versions use the same installed model, temperature 0, seed 42, and output token budget. The runner checks the model digest before and after the comparison and records it in the report. It uses Ollama’s loopback API and does not require an API key. The example is a command to run and does not indicate a completed model evaluation. [Ollama chat API](https://docs.ollama.com/api/chat)
+
 ## Run the comparison manually
 
 1. Use the same model, settings, and fixture revision for both versions. Start a new conversation per fixture. Send the prompt as instructions and pass only that fixture’s `pages` array as input. Keep the labels under `expected` out of the model input.
