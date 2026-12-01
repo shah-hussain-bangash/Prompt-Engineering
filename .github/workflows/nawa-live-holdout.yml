@@ -25,10 +25,10 @@ jobs:
           persist-credentials: false
       - name: Start local Ollama and pull the model
         run: |
-          docker pull ollama/ollama:latest
-          docker image inspect --format '{{index .RepoDigests 0}}' ollama/ollama:latest | tee ollama-image.txt
+          docker pull ollama/ollama@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4
+          docker image inspect --format '{{index .RepoDigests 0}}' ollama/ollama@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4 | tee ollama-image.txt
           docker run --detach --name nawa-ollama --publish 127.0.0.1:11434:11434 \
-            --env OLLAMA_NO_CLOUD=1 --env OLLAMA_NUM_PARALLEL=1 ollama/ollama:latest
+            --env OLLAMA_NO_CLOUD=1 --env OLLAMA_NUM_PARALLEL=1 ollama/ollama@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4
           for attempt in $(seq 1 30); do
             if curl --fail --silent --max-time 3 http://127.0.0.1:11434/api/version > ollama-version.json; then break; fi
             sleep 2
@@ -39,7 +39,7 @@ jobs:
         working-directory: case-studies/nawa-quotation-evaluation
         run: |
           python3 run_comparison.py --provider ollama --model "$MODEL" \
-            --fixtures fixtures-holdout.json --max-output-tokens 512 --output ollama-holdout.json
+            --fixtures fixtures-holdout.json --ollama-schema --max-output-tokens 512 --output ollama-holdout.json
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -47,7 +47,9 @@ jobs:
           run = report["run"]
           if run["fixture_count"] != 18 or run["requests"] != 36:
               raise RuntimeError("Expected both prompts to process all 18 fixtures")
-          if set(report["scores"]) != {"baseline", "candidate"} or not run["model_digest"]:
+          if run["model_digest"] != "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67":
+              raise RuntimeError("The pinned first-run Ollama model digest changed")
+          if set(report["scores"]) != {"baseline", "candidate"} or run["output_constraint"] != "quotation_json_schema":
               raise RuntimeError("Comparison report is incomplete")
           print(json.dumps({"run": run, "scores": report["scores"]}))
           PY
