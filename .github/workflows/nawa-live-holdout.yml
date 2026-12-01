@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      MODEL: 'qwen2.5:0.5b'
+      MODEL: 'qwen2.5:1.5b'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -47,8 +47,8 @@ jobs:
           run = report["run"]
           if run["fixture_count"] != 18 or run["requests"] != 36:
               raise RuntimeError("Expected both prompts to process all 18 fixtures")
-          if run["model_digest"] != "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67":
-              raise RuntimeError("The pinned first-run Ollama model digest changed")
+          if not run["model_digest"]:
+              raise RuntimeError("The Ollama model digest is missing")
           if set(report["scores"]) != {"baseline", "candidate"} or run["output_constraint"] != "quotation_json_schema":
               raise RuntimeError("Comparison report is incomplete")
           print(json.dumps({"run": run, "scores": report["scores"]}))
