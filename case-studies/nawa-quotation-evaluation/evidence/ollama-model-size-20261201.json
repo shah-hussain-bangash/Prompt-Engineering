@@ -1,0 +1,387 @@
+{
+  "run": {
+    "started_at_utc": "2026-12-01T00:29:02.117217+00:00",
+    "finished_at_utc": "2026-12-01T00:33:04.989387+00:00",
+    "provider": "ollama",
+    "requested_model": "qwen2.5:1.5b",
+    "max_output_tokens": 512,
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "stream": false,
+    "sampling_options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_predict": 512
+    },
+    "output_constraint": "quotation_json_schema",
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "fields": {
+          "type": "object",
+          "properties": {
+            "currency": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "pattern": "^[A-Z]{3}$"
+                    },
+                    "page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "quote": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "page",
+                    "quote"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "subtotal": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                    },
+                    "page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "quote": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "page",
+                    "quote"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "vat": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                    },
+                    "page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "quote": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "page",
+                    "quote"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "total": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                    },
+                    "page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "quote": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "page",
+                    "quote"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "required": [
+            "currency",
+            "subtotal",
+            "vat",
+            "total"
+          ],
+          "additionalProperties": false
+        },
+        "needs_review": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "inconsistent_total",
+              "missing_currency",
+              "missing_subtotal",
+              "missing_total",
+              "missing_vat"
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "fields",
+        "needs_review"
+      ],
+      "additionalProperties": false
+    },
+    "fixture_file": "fixtures-holdout.json",
+    "fixture_count": 18,
+    "requests": 36,
+    "sha256": {
+      "baseline.md": "4fbda31a1aec09de0b6e4fae5cce8e5b33dffe4a36d92879a9b03f748056fa1b",
+      "candidate.md": "0f30641f3ab6a7ba0f41e9410f5502827345919338f2b2c6bf66eee1269004eb",
+      "score.py": "8adffcc3bd51e57c194a83b81db82df149899e9f7c658db726404a6c58c3cbf6",
+      "run_comparison.py": "c035e4a10c014d7bf671574078a04d61ef035c62408805a76ee1ad00f54fb865",
+      "fixtures": "53e525b96c80e954b3f01da05cd091fa28b42596f63f28291eeee169afa5bf3f"
+    }
+  },
+  "workflow": "https://github.com/shah-hussain-bangash/Prompt-Engineering/actions/runs/46545413933",
+  "commit": "af92c8ff462eb52425ac546697107c1435cfe8a3",
+  "artifact_id": 15437479054,
+  "artifact_sha256": "sha256:f065e186c851375b83522451ba0b87dd3fc52a37e7afe5596f1c31c8e9d1c5d1",
+  "reference_workflow": "https://github.com/shah-hussain-bangash/Prompt-Engineering/actions/runs/46544427078",
+  "model_diagnostic": {
+    "absent_fields": 9,
+    "baseline": {
+      "filled": 6,
+      "null": 3,
+      "correct_missing_flags": 0
+    },
+    "candidate": {
+      "filled": 6,
+      "null": 3,
+      "correct_missing_flags": 0
+    }
+  },
+  "scores": {
+    "baseline": {
+      "overall": {
+        "schema_validity": [
+          18,
+          18
+        ],
+        "exact_present_values": [
+          53,
+          63
+        ],
+        "exact_citations": [
+          19,
+          63
+        ],
+        "missing_fields": [
+          0,
+          9
+        ],
+        "review_flags": [
+          6,
+          18
+        ]
+      },
+      "by_language": {
+        "ar": {
+          "schema_validity": [
+            6,
+            6
+          ],
+          "exact_present_values": [
+            17,
+            21
+          ],
+          "exact_citations": [
+            5,
+            21
+          ],
+          "missing_fields": [
+            0,
+            3
+          ],
+          "review_flags": [
+            2,
+            6
+          ]
+        },
+        "en": {
+          "schema_validity": [
+            6,
+            6
+          ],
+          "exact_present_values": [
+            18,
+            21
+          ],
+          "exact_citations": [
+            6,
+            21
+          ],
+          "missing_fields": [
+            0,
+            3
+          ],
+          "review_flags": [
+            2,
+            6
+          ]
+        },
+        "mixed": {
+          "schema_validity": [
+            6,
+            6
+          ],
+          "exact_present_values": [
+            18,
+            21
+          ],
+          "exact_citations": [
+            8,
+            21
+          ],
+          "missing_fields": [
+            0,
+            3
+          ],
+          "review_flags": [
+            2,
+            6
+          ]
+        }
+      }
+    },
+    "candidate": {
+      "overall": {
+        "schema_validity": [
+          18,
+          18
+        ],
+        "exact_present_values": [
+          58,
+          63
+        ],
+        "exact_citations": [
+          26,
+          63
+        ],
+        "missing_fields": [
+          0,
+          9
+        ],
+        "review_flags": [
+          6,
+          18
+        ]
+      },
+      "by_language": {
+        "ar": {
+          "schema_validity": [
+            6,
+            6
+          ],
+          "exact_present_values": [
+            20,
+            21
+          ],
+          "exact_citations": [
+            5,
+            21
+          ],
+          "missing_fields": [
+            0,
+            3
+          ],
+          "review_flags": [
+            2,
+            6
+          ]
+        },
+        "en": {
+          "schema_validity": [
+            6,
+            6
+          ],
+          "exact_present_values": [
+            19,
+            21
+          ],
+          "exact_citations": [
+            13,
+            21
+          ],
+          "missing_fields": [
+            0,
+            3
+          ],
+          "review_flags": [
+            2,
+            6
+          ]
+        },
+        "mixed": {
+          "schema_validity": [
+            6,
+            6
+          ],
+          "exact_present_values": [
+            19,
+            21
+          ],
+          "exact_citations": [
+            8,
+            21
+          ],
+          "missing_fields": [
+            0,
+            3
+          ],
+          "review_flags": [
+            2,
+            6
+          ]
+        }
+      }
+    }
+  }
+}

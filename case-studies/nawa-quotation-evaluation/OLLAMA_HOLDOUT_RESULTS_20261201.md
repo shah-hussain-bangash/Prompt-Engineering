@@ -39,3 +39,7 @@ The candidate matched six more exact field values, but handled three fewer missi
 - **Verification** Both evidence ZIP checksums matched GitHub's artifact records. Source hashes were reproduced from the workflow revisions and scores were recomputed from both sets of raw responses. [Aggregate run record](evidence/ollama-holdout-20261201.json)
 
 Use the [benchmark instructions](README.md#run-both-versions-on-a-computer-with-ollama) for local reproduction and the exact revisions linked in the aggregate record for the workflow versions.
+
+## Model size follow-up
+
+The [1.5B comparison](OLLAMA_MODEL_SIZE_FOLLOWUP_20261201.md) measures the effect of changing the model while preserving the frozen prompts, schema, cases, and scoring. It improved exact extraction and citations and exposed a regression in missing-field handling.
