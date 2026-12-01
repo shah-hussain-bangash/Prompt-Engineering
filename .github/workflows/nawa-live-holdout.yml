@@ -1,0 +1,63 @@
+name: NAWA live Ollama holdout
+
+on:
+  push:
+    branches: [verification/nawa-live-holdout]
+    paths: [.github/workflows/nawa-live-holdout.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nawa-live-holdout
+  cancel-in-progress: false
+
+jobs:
+  comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MODEL: 'qwen2.5:0.5b'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Start local Ollama and pull the model
+        run: |
+          docker pull ollama/ollama:latest
+          docker image inspect --format '{{index .RepoDigests 0}}' ollama/ollama:latest | tee ollama-image.txt
+          docker run --detach --name nawa-ollama --publish 127.0.0.1:11434:11434 \
+            --env OLLAMA_NO_CLOUD=1 --env OLLAMA_NUM_PARALLEL=1 ollama/ollama:latest
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --max-time 3 http://127.0.0.1:11434/api/version > ollama-version.json; then break; fi
+            sleep 2
+          done
+          test -s ollama-version.json
+          docker exec nawa-ollama ollama pull "$MODEL"
+      - name: Score both frozen prompts on the 18 synthetic cases
+        working-directory: case-studies/nawa-quotation-evaluation
+        run: |
+          python3 run_comparison.py --provider ollama --model "$MODEL" \
+            --fixtures fixtures-holdout.json --max-output-tokens 512 --output ollama-holdout.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("ollama-holdout.json").read_text(encoding="utf-8"))
+          run = report["run"]
+          if run["fixture_count"] != 18 or run["requests"] != 36:
+              raise RuntimeError("Expected both prompts to process all 18 fixtures")
+          if set(report["scores"]) != {"baseline", "candidate"} or not run["model_digest"]:
+              raise RuntimeError("Comparison report is incomplete")
+          print(json.dumps({"run": run, "scores": report["scores"]}))
+          PY
+      - name: Retain comparison evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nawa-ollama-holdout
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            case-studies/nawa-quotation-evaluation/ollama-holdout.json
+            ollama-image.txt
+            ollama-version.json
