@@ -28,3 +28,7 @@ The 1.5B candidate improved exact field values and source citations across the f
 This is a diagnostic comparison using the same public synthetic cases after earlier results were available. The larger model improved extraction at the cost of worse abstention on absent values. The reported results do not establish an acceptance threshold or authorize use with real quotations. A next candidate should validate original evidence and route absent or unsupported values for review, then be confirmed on separate held-out cases.
 
 [Workflow and raw run artifact](https://github.com/shah-hussain-bangash/Prompt-Engineering/actions/runs/46545413933) · [Pinned evaluation revision](https://github.com/shah-hussain-bangash/Prompt-Engineering/tree/af92c8ff462eb52425ac546697107c1435cfe8a3) · [Aggregate run record](evidence/ollama-model-size-20261201.json) · [Earlier prompt study](OLLAMA_HOLDOUT_RESULTS_20261201.md)
+
+## Source-evidence follow-up
+
+The [evidence gate replay](EVIDENCE_GUARD_20261201.md) checks each proposal against its literal source before accepting it. On the recorded 1.5B responses, it blocked all invented values for absent fields and preserved the exact citations, with less accepted field coverage.

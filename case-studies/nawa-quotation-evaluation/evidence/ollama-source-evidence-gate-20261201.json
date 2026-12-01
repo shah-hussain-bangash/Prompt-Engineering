@@ -1,0 +1,121 @@
+{
+  "source_run": "https://github.com/shah-hussain-bangash/Prompt-Engineering/actions/runs/46545413933",
+  "source_model": "qwen2.5:1.5b",
+  "source_fixture": "fixtures-holdout.json",
+  "source_fixture_sha256": "53e525b96c80e954b3f01da05cd091fa28b42596f63f28291eeee169afa5bf3f",
+  "scope": "Post-hoc replay on the previous model responses. No new model calls.",
+  "synthetic_guard_tests_passed": 9,
+  "results": {
+    "baseline": {
+      "before": {
+        "schema_validity": [
+          18,
+          18
+        ],
+        "exact_present_values": [
+          53,
+          63
+        ],
+        "exact_citations": [
+          19,
+          63
+        ],
+        "missing_fields": [
+          0,
+          9
+        ],
+        "review_flags": [
+          6,
+          18
+        ]
+      },
+      "after": {
+        "schema_validity": [
+          18,
+          18
+        ],
+        "exact_present_values": [
+          19,
+          63
+        ],
+        "exact_citations": [
+          19,
+          63
+        ],
+        "missing_fields": [
+          9,
+          9
+        ],
+        "review_flags": [
+          1,
+          18
+        ]
+      },
+      "non_null_values_on_absent_fields": {
+        "before": 6,
+        "after": 0
+      },
+      "withheld_by_reason": {
+        "no_exact_cited_source_line": 33,
+        "no_model_value": 9,
+        "no_recognized_source_field": 9,
+        "wrong_source_field": 2
+      }
+    },
+    "candidate": {
+      "before": {
+        "schema_validity": [
+          18,
+          18
+        ],
+        "exact_present_values": [
+          58,
+          63
+        ],
+        "exact_citations": [
+          26,
+          63
+        ],
+        "missing_fields": [
+          0,
+          9
+        ],
+        "review_flags": [
+          6,
+          18
+        ]
+      },
+      "after": {
+        "schema_validity": [
+          18,
+          18
+        ],
+        "exact_present_values": [
+          26,
+          63
+        ],
+        "exact_citations": [
+          26,
+          63
+        ],
+        "missing_fields": [
+          9,
+          9
+        ],
+        "review_flags": [
+          3,
+          18
+        ]
+      },
+      "non_null_values_on_absent_fields": {
+        "before": 6,
+        "after": 0
+      },
+      "withheld_by_reason": {
+        "no_exact_cited_source_line": 32,
+        "no_model_value": 5,
+        "no_recognized_source_field": 9
+      }
+    }
+  }
+}
