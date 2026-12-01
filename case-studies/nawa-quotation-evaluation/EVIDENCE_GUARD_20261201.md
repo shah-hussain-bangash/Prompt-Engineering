@@ -28,3 +28,13 @@ python3 -m unittest -v test_evidence_guard
 ```
 
 Nine synthetic unit tests passed. They cover Arabic numerals, a VAT amount inferred from totals, a wrong page or partial quotation, the wrong field label, a value mismatch, conflicting values, explicit zero VAT, arithmetic disagreement, and malformed input. The gate supports explicit Arabic and English text labels. It has no OCR or table layout analysis and has not been integrated into the NAWA portal. This replay reused a published benchmark after inspecting earlier failures. A separate blind evaluation is needed before a release decision.
+
+## Multi-page regression checks
+
+A local run on 1 December 2026 with Python 3.12.16 passed **15 tests** (nine existing unit tests and six new [multi-page regression cases](test_evidence_guard_multipage.py)). The new cases use scripted proposals and synthetic English, Arabic and mixed source text. They cover original page citations, Eastern Arabic digits, inconsistent totals across languages, repeated identical totals, unsafe inference from a table-like line, and unreadable currency labels. The relevant fields were either preserved at the actual cited page or withheld for review as expected.
+
+```sh
+python3 -m unittest -v test_evidence_guard test_evidence_guard_multipage
+```
+
+These checks exercise the standalone gate. A fresh blind model evaluation, scanned-layout evaluation and portal integration remain open.
