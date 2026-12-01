@@ -11,7 +11,7 @@ import sys
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
-from score import score_cases
+from score import FIELDS, FLAGS, score_cases
 
 
 ENDPOINT = "https://api.openai.com/v1/responses"
@@ -62,8 +62,37 @@ def ollama_digest(model):
     raise ValueError(f"No locally installed GGUF model matches {model!r}; pass the exact installed tag")
 
 
-def run_ollama(model, max_output_tokens, instructions, pages):
-    return ollama_request("/api/chat", {
+def quotation_schema():
+    fields = {}
+    for field in FIELDS:
+        pattern = r"^[A-Z]{3}$" if field == "currency" else r"^-?[0-9]+(\.[0-9]+)?$"
+        fields[field] = {"anyOf": [
+            {"type": "null"},
+            {
+                "type": "object",
+                "properties": {
+                    "value": {"type": "string", "pattern": pattern},
+                    "page": {"type": "integer", "minimum": 1},
+                    "quote": {"type": "string", "minLength": 1},
+                },
+                "required": ["value", "page", "quote"],
+                "additionalProperties": False,
+            },
+        ]}
+    return {
+        "type": "object",
+        "properties": {
+            "fields": {"type": "object", "properties": fields, "required": list(FIELDS),
+                       "additionalProperties": False},
+            "needs_review": {"type": "array", "items": {"enum": sorted(FLAGS)}, "uniqueItems": True},
+        },
+        "required": ["fields", "needs_review"],
+        "additionalProperties": False,
+    }
+
+
+def run_ollama(model, max_output_tokens, instructions, pages, *, schema=None):
+    payload = {
         "model": model,
         "messages": [
             {"role": "system", "content": instructions},
@@ -71,7 +100,10 @@ def run_ollama(model, max_output_tokens, instructions, pages):
         ],
         "stream": False,
         "options": {**OLLAMA_OPTIONS, "num_predict": max_output_tokens},
-    })
+    }
+    if schema is not None:
+        payload["format"] = schema
+    return ollama_request("/api/chat", payload)
 
 
 def extract_ollama(response):
@@ -145,11 +177,14 @@ def evaluate(fixtures, prompts, model, max_output_tokens, request, extract):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--provider", choices=("openai", "ollama"), default="openai")
+    parser.add_argument("--ollama-schema", action="store_true", help="Constrain Ollama output to the quotation schema")
     parser.add_argument("--model", required=True, help="Use a supported pinned model identifier")
     parser.add_argument("--fixtures", type=Path, default=ROOT / "fixtures.json", help="JSON fixture set")
     parser.add_argument("--output", required=True, type=Path, help="New JSON report path")
     parser.add_argument("--max-output-tokens", type=int, default=2048)
     args = parser.parse_args()
+    if args.ollama_schema and args.provider != "ollama":
+        parser.error("--ollama-schema requires --provider ollama")
     if args.max_output_tokens < 16:
         parser.error("--max-output-tokens must be at least 16")
     if args.output.exists() or not args.output.parent.is_dir():
@@ -168,12 +203,16 @@ def main():
     try:
         if args.provider == "ollama":
             digest = ollama_digest(args.model)
-            report = evaluate(fixtures, prompts, args.model, args.max_output_tokens, run_ollama, extract_ollama)
+            schema = quotation_schema() if args.ollama_schema else None
+            request = partial(run_ollama, schema=schema)
+            report = evaluate(fixtures, prompts, args.model, args.max_output_tokens, request, extract_ollama)
             if report["resolved_model"] != args.model or ollama_digest(args.model) != digest:
                 raise ValueError("The Ollama model changed during the comparison")
             provider_settings = {
                 "endpoint": OLLAMA_ENDPOINT, "model_digest": digest, "stream": False,
                 "sampling_options": {**OLLAMA_OPTIONS, "num_predict": args.max_output_tokens},
+                "output_constraint": "quotation_json_schema" if schema else "none",
+                "output_schema": schema,
             }
         else:
             report = evaluate(fixtures, prompts, args.model, args.max_output_tokens,

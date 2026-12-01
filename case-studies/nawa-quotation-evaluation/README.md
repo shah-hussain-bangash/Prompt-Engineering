@@ -22,7 +22,7 @@ Start Ollama on its default loopback port and use an already installed local GGU
 python run_comparison.py --provider ollama --model qwen2.5:0.5b --fixtures fixtures-holdout.json --output ollama-holdout.json
 ```
 
-Both prompt versions use the same installed model, temperature 0, seed 42, and output token budget. The runner checks the model digest before and after the comparison and records it in the report. It uses Ollama’s loopback API and does not require an API key. The example is a command to run and does not indicate a completed model evaluation. [Ollama chat API](https://docs.ollama.com/api/chat)
+Both prompt versions use the same installed model, temperature 0, seed 42, and output token budget. The runner checks the model digest before and after the comparison and records it in the report. It uses Ollama’s loopback API and does not require an API key. Add `--ollama-schema` to test the fixed JSON output structure. The [published comparison](OLLAMA_HOLDOUT_RESULTS_20261201.md) records both modes. [Ollama chat API](https://docs.ollama.com/api/chat)
 
 ## Run the comparison manually
 
@@ -46,4 +46,4 @@ python3 run_comparison.py --model YOUR_MODEL_SNAPSHOT --fixtures fixtures-holdou
 python3 score.py saved-holdout-predictions.json --fixtures fixtures-holdout.json
 ```
 
-The automated comparison makes 36 requests for this set. Keep the labels under `expected` out of model input. The holdout is an inspectable engineering benchmark with public labels and synthetic data. Agreement on release thresholds and a reviewed non-public set require separate work. Scorer checks use labeled responses. Live model results are pending.
+The automated comparison makes 36 requests for this set. Keep the labels under `expected` out of model input. The holdout is an inspectable engineering benchmark with public labels and synthetic data. Agreement on release thresholds and a reviewed non-public set require separate work. Scorer checks use labeled responses. See the [live Ollama results and failure analysis](OLLAMA_HOLDOUT_RESULTS_20261201.md).

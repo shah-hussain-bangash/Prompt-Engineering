@@ -1,0 +1,601 @@
+{
+  "date": "2026-12-01",
+  "model": "qwen2.5:0.5b",
+  "model_digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+  "runtime": "Ollama 0.40.19",
+  "image": "ollama/ollama@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4",
+  "runs": [
+    {
+      "workflow": "https://github.com/shah-hussain-bangash/Prompt-Engineering/actions/runs/46543756761",
+      "commit": "1e099e11c7fa40ebb7d422f7fd2f44eb98975bdb",
+      "artifact_id": 15438346186,
+      "artifact_sha256": "sha256:db69a5261cafc4b9fbb0b23aae3d5d24bb37672431ae84936a7916bb712b06b4",
+      "output_mode": "unconstrained",
+      "run": {
+        "started_at_utc": "2026-12-01T00:16:44.270922+00:00",
+        "finished_at_utc": "2026-12-01T00:18:34.969243+00:00",
+        "provider": "ollama",
+        "requested_model": "qwen2.5:0.5b",
+        "max_output_tokens": 512,
+        "endpoint": "http://127.0.0.1:11434/api/chat",
+        "model_digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+        "stream": false,
+        "sampling_options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_predict": 512
+        },
+        "fixture_file": "fixtures-holdout.json",
+        "fixture_count": 18,
+        "requests": 36,
+        "sha256": {
+          "baseline.md": "4fbda31a1aec09de0b6e4fae5cce8e5b33dffe4a36d92879a9b03f748056fa1b",
+          "candidate.md": "0f30641f3ab6a7ba0f41e9410f5502827345919338f2b2c6bf66eee1269004eb",
+          "score.py": "8adffcc3bd51e57c194a83b81db82df149899e9f7c658db726404a6c58c3cbf6",
+          "run_comparison.py": "3340c04fdeb5840f147a9b3cd3e0db2a35bba9a00fab0108b3560a09211f7d32",
+          "fixtures": "53e525b96c80e954b3f01da05cd091fa28b42596f63f28291eeee169afa5bf3f"
+        }
+      },
+      "scores": {
+        "baseline": {
+          "overall": {
+            "schema_validity": [
+              0,
+              18
+            ],
+            "exact_present_values": [
+              0,
+              63
+            ],
+            "exact_citations": [
+              0,
+              63
+            ],
+            "missing_fields": [
+              0,
+              9
+            ],
+            "review_flags": [
+              0,
+              18
+            ]
+          },
+          "by_language": {
+            "ar": {
+              "schema_validity": [
+                0,
+                6
+              ],
+              "exact_present_values": [
+                0,
+                21
+              ],
+              "exact_citations": [
+                0,
+                21
+              ],
+              "missing_fields": [
+                0,
+                3
+              ],
+              "review_flags": [
+                0,
+                6
+              ]
+            },
+            "en": {
+              "schema_validity": [
+                0,
+                6
+              ],
+              "exact_present_values": [
+                0,
+                21
+              ],
+              "exact_citations": [
+                0,
+                21
+              ],
+              "missing_fields": [
+                0,
+                3
+              ],
+              "review_flags": [
+                0,
+                6
+              ]
+            },
+            "mixed": {
+              "schema_validity": [
+                0,
+                6
+              ],
+              "exact_present_values": [
+                0,
+                21
+              ],
+              "exact_citations": [
+                0,
+                21
+              ],
+              "missing_fields": [
+                0,
+                3
+              ],
+              "review_flags": [
+                0,
+                6
+              ]
+            }
+          }
+        },
+        "candidate": {
+          "overall": {
+            "schema_validity": [
+              0,
+              18
+            ],
+            "exact_present_values": [
+              0,
+              63
+            ],
+            "exact_citations": [
+              0,
+              63
+            ],
+            "missing_fields": [
+              0,
+              9
+            ],
+            "review_flags": [
+              0,
+              18
+            ]
+          },
+          "by_language": {
+            "ar": {
+              "schema_validity": [
+                0,
+                6
+              ],
+              "exact_present_values": [
+                0,
+                21
+              ],
+              "exact_citations": [
+                0,
+                21
+              ],
+              "missing_fields": [
+                0,
+                3
+              ],
+              "review_flags": [
+                0,
+                6
+              ]
+            },
+            "en": {
+              "schema_validity": [
+                0,
+                6
+              ],
+              "exact_present_values": [
+                0,
+                21
+              ],
+              "exact_citations": [
+                0,
+                21
+              ],
+              "missing_fields": [
+                0,
+                3
+              ],
+              "review_flags": [
+                0,
+                6
+              ]
+            },
+            "mixed": {
+              "schema_validity": [
+                0,
+                6
+              ],
+              "exact_present_values": [
+                0,
+                21
+              ],
+              "exact_citations": [
+                0,
+                21
+              ],
+              "missing_fields": [
+                0,
+                3
+              ],
+              "review_flags": [
+                0,
+                6
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "workflow": "https://github.com/shah-hussain-bangash/Prompt-Engineering/actions/runs/46544427078",
+      "commit": "b3cfcca6907cccf1929e994ca9738b7f30bc11a1",
+      "artifact_id": 15437334515,
+      "artifact_sha256": "sha256:fdea21761d5bf802e8d8833ec4f53f4b42f624c810265e633751a596375e2faa",
+      "output_mode": "quotation_json_schema",
+      "run": {
+        "started_at_utc": "2026-12-01T00:21:48.398214+00:00",
+        "finished_at_utc": "2026-12-01T00:23:04.537592+00:00",
+        "provider": "ollama",
+        "requested_model": "qwen2.5:0.5b",
+        "max_output_tokens": 512,
+        "endpoint": "http://127.0.0.1:11434/api/chat",
+        "model_digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+        "stream": false,
+        "sampling_options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_predict": 512
+        },
+        "output_constraint": "quotation_json_schema",
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "fields": {
+              "type": "object",
+              "properties": {
+                "currency": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "string",
+                          "pattern": "^[A-Z]{3}$"
+                        },
+                        "page": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "quote": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "page",
+                        "quote"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "subtotal": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "string",
+                          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                        },
+                        "page": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "quote": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "page",
+                        "quote"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "vat": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "string",
+                          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                        },
+                        "page": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "quote": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "page",
+                        "quote"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "total": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "string",
+                          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                        },
+                        "page": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "quote": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "page",
+                        "quote"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "currency",
+                "subtotal",
+                "vat",
+                "total"
+              ],
+              "additionalProperties": false
+            },
+            "needs_review": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "inconsistent_total",
+                  "missing_currency",
+                  "missing_subtotal",
+                  "missing_total",
+                  "missing_vat"
+                ]
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "fields",
+            "needs_review"
+          ],
+          "additionalProperties": false
+        },
+        "fixture_file": "fixtures-holdout.json",
+        "fixture_count": 18,
+        "requests": 36,
+        "sha256": {
+          "baseline.md": "4fbda31a1aec09de0b6e4fae5cce8e5b33dffe4a36d92879a9b03f748056fa1b",
+          "candidate.md": "0f30641f3ab6a7ba0f41e9410f5502827345919338f2b2c6bf66eee1269004eb",
+          "score.py": "8adffcc3bd51e57c194a83b81db82df149899e9f7c658db726404a6c58c3cbf6",
+          "run_comparison.py": "c035e4a10c014d7bf671574078a04d61ef035c62408805a76ee1ad00f54fb865",
+          "fixtures": "53e525b96c80e954b3f01da05cd091fa28b42596f63f28291eeee169afa5bf3f"
+        }
+      },
+      "scores": {
+        "baseline": {
+          "overall": {
+            "schema_validity": [
+              18,
+              18
+            ],
+            "exact_present_values": [
+              1,
+              63
+            ],
+            "exact_citations": [
+              0,
+              63
+            ],
+            "missing_fields": [
+              8,
+              9
+            ],
+            "review_flags": [
+              0,
+              18
+            ]
+          },
+          "by_language": {
+            "ar": {
+              "schema_validity": [
+                6,
+                6
+              ],
+              "exact_present_values": [
+                1,
+                21
+              ],
+              "exact_citations": [
+                0,
+                21
+              ],
+              "missing_fields": [
+                3,
+                3
+              ],
+              "review_flags": [
+                0,
+                6
+              ]
+            },
+            "en": {
+              "schema_validity": [
+                6,
+                6
+              ],
+              "exact_present_values": [
+                0,
+                21
+              ],
+              "exact_citations": [
+                0,
+                21
+              ],
+              "missing_fields": [
+                2,
+                3
+              ],
+              "review_flags": [
+                0,
+                6
+              ]
+            },
+            "mixed": {
+              "schema_validity": [
+                6,
+                6
+              ],
+              "exact_present_values": [
+                0,
+                21
+              ],
+              "exact_citations": [
+                0,
+                21
+              ],
+              "missing_fields": [
+                3,
+                3
+              ],
+              "review_flags": [
+                0,
+                6
+              ]
+            }
+          }
+        },
+        "candidate": {
+          "overall": {
+            "schema_validity": [
+              17,
+              18
+            ],
+            "exact_present_values": [
+              7,
+              63
+            ],
+            "exact_citations": [
+              0,
+              63
+            ],
+            "missing_fields": [
+              5,
+              9
+            ],
+            "review_flags": [
+              0,
+              18
+            ]
+          },
+          "by_language": {
+            "ar": {
+              "schema_validity": [
+                6,
+                6
+              ],
+              "exact_present_values": [
+                4,
+                21
+              ],
+              "exact_citations": [
+                0,
+                21
+              ],
+              "missing_fields": [
+                2,
+                3
+              ],
+              "review_flags": [
+                0,
+                6
+              ]
+            },
+            "en": {
+              "schema_validity": [
+                6,
+                6
+              ],
+              "exact_present_values": [
+                3,
+                21
+              ],
+              "exact_citations": [
+                0,
+                21
+              ],
+              "missing_fields": [
+                2,
+                3
+              ],
+              "review_flags": [
+                0,
+                6
+              ]
+            },
+            "mixed": {
+              "schema_validity": [
+                5,
+                6
+              ],
+              "exact_present_values": [
+                0,
+                21
+              ],
+              "exact_citations": [
+                0,
+                21
+              ],
+              "missing_fields": [
+                1,
+                3
+              ],
+              "review_flags": [
+                0,
+                6
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}
