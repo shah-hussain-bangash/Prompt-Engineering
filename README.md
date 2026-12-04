@@ -11,7 +11,7 @@ Practical prompt design for enterprise AI, covering bilingual document extractio
 | [Applied examples](examples/README.md) | Five synthetic examples inspired by NAWA, NEXUS AI Control, FinAgent, DataNexus, and Aviation Nexus |
 | [Case study plan](case-studies/README.md) | The planned order of portfolio case studies and the evidence each study will need |
 | [Evaluation and release workflow](docs/evaluation.md) | How to compare prompt revisions, score outcomes, and decide whether to release a candidate |
-| [Recorded project test evidence](https://github.com/shah-hussain-bangash/ai-testing-prompts) | Existing project test records in the companion repository |
+| [Recorded project test evidence](https://github.com/shah-hussain-bangash/ai-testing-prompts) | Historical verification records and CI receipts in the companion evidence repository |
 
 The current examples show expected behavior. Case studies with recorded prompt comparison results will be linked here after evaluation.
 
